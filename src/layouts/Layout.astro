@@ -1,23 +1,74 @@
+﻿---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { languages, defaultLocale } from "../i18n/config.mjs";
+import { messages, type Locale } from "../i18n/messages";
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = messages[lang];
+const site = Astro.site;
+const absolute = (path: string) => site ? new URL(path, site).href : undefined;
+const localized = (code: string) => absolute(getRelativeLocaleUrl(code));
+const canonical = localized(lang);
+const image = absolute("/container.jpg");
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: t.transport,
+  description: t.description,
+  url: canonical,
+  image,
+  provider: {
+    "@type": "Organization",
+    name: "Alibaba Shipping",
+    url: site?.href,
+    logo: absolute("/mark.svg"),
+  },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    availableLanguage: Object.values(languages),
+    serviceLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1260 57th Ave",
+        addressLocality: "Oakland",
+        addressRegion: "CA",
+        postalCode: "94621",
+        addressCountry: "US",
+      },
+    },
+  },
+};
+---
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html class="motion-safe:scroll-smooth" lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    {site && <>
+      <link rel="canonical" href={canonical} />
+      {Object.keys(languages).map(code =>
+        <link rel="alternate" hreflang={code} href={localized(code)} />
+      )}
+      <link rel="alternate" hreflang="x-default" href={localized(defaultLocale)} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={image} />
+      <meta property="og:image:alt" content={t.containerAlt} />
+    </>}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alibaba Shipping" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:locale" content={lang === "es" ? "es_US" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(service).replace(/</g, "\\u003c")} />
+  </head>
+  <body class="bg-[#f7f7f4] font-sans leading-[1.55] text-ink has-[dialog[open]]:overflow-hidden [&_button]:cursor-pointer motion-safe:[&_button]:transition motion-safe:[&_a]:transition">
+    <slot />
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

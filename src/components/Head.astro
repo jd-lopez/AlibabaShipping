@@ -1,0 +1,62 @@
+﻿---
+import { messages, type Locale } from "../i18n/messages";
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = messages[lang];
+import { languages } from "../i18n/config.mjs";
+import { getRelativeLocaleUrl } from "astro:i18n";
+---
+
+<header class="page-width relative z-2 flex h-[76px] items-center justify-between border-b border-white/25 tablet:h-24">
+  <a class="flex items-center text-[19px] font-extrabold tracking-[-1.15px] tablet:text-2xl" href="#">
+    <img class="mr-1.5 max-tablet:w-[34px] tablet:mr-2.5" src="/mark.svg" width="48" height="38" alt="" />
+    Alibaba <span class="ml-[5px] font-normal max-[371px]:hidden">Shipping</span>
+  </a>
+  <nav class="hidden gap-5 text-[15px] font-semibold max-wide:absolute max-wide:top-full max-wide:w-full max-wide:rounded-lg max-wide:bg-ink max-wide:p-6 max-wide:data-open:grid wide:flex wide:items-center wide:max-[1101px]:ml-auto wide:max-[1101px]:gap-3.5 wide:max-[1101px]:text-sm min-[1101px]:gap-[clamp(20px,3vw,54px)] [&_a:hover]:text-[#ff8352]" id="menu">
+    <a href="#vehicles">{t.vehicles}</a>
+    <a href="#pickup">{t.pickup}</a>
+    <a href="#process">{t.process}</a>
+    <a href="#port">{t.port}</a>
+  </nav>
+  {Object.entries(languages)
+    .filter(([code]) => code !== lang)
+    .map(([code, name]) => (
+      <a
+        class="inline-flex items-center gap-1.5 py-2.5 text-sm font-bold hover:text-[#ff8352] max-[1101px]:ml-auto"
+        href={getRelativeLocaleUrl(code)}
+        lang={code}
+        hreflang={code}
+        aria-label={name}
+        title={name}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="9" />
+          <ellipse cx="10" cy="10" rx="4" ry="9" />
+          <path d="M1 10H19" />
+        </svg>
+        {code.toUpperCase()}
+      </a>
+    ))}
+  <button class="cta text-[15px] max-tablet:hidden tablet:h-[46px] tablet:gap-5 tablet:px-5 max-[1101px]:ml-5" data-quote>
+    {t.quote} <span>↗</span>
+  </button>
+  <button
+    class="grid gap-1.5 py-3 pl-4.5 wide:hidden [&_i]:h-0.5 [&_i]:w-[26px] [&_i]:bg-white" id="toggle"
+    aria-label={t.toggle}
+    aria-controls="menu"
+    aria-expanded="false"
+  >
+    <i></i>
+    <i></i>
+  </button>
+</header>
