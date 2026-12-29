@@ -44,7 +44,7 @@ const en = {
   "explore": "Services",
   "share": "Share this page",
   "language": "Language",
-  "top": "Back to top ↑",
+  "top": "Back to top",
   "close": "Close",
   "type": "Vehicle type",
   "model": "Year, make and model",
@@ -60,7 +60,7 @@ const en = {
   "copied": "Copied",
   "manual": "Select and copy manually",
   "vehicles": "Vehicles",
-  "toggle": "Toggle navigation",
+  "toggle": "Menu",
   "description": "Ship your car, SUV or pickup truck from Oakland, California to Central America. Request a quote for pickup at home, at Copart or at another auction.",
   "title": "Car Shipping from the USA to Central America | Alibaba Shipping",
   "message": "Hello Alibaba Shipping, could I get a shipping quote for my {model} ({vehicle})?\nPickup: {origin}\nDestination: {destination}\nPlease include available dates and required paperwork."
@@ -108,7 +108,7 @@ const es: typeof en = {
   "explore": "Servicios",
   "share": "Compartir esta página",
   "language": "Idioma",
-  "top": "Volver arriba ↑",
+  "top": "Volver arriba",
   "close": "Cerrar",
   "type": "Tipo de vehículo",
   "model": "Año, marca y modelo",
@@ -124,13 +124,14 @@ const es: typeof en = {
   "copied": "Copiado",
   "manual": "Selecciona y copia el texto",
   "vehicles": "Vehículos",
-  "toggle": "Abrir o cerrar el menú",
+  "toggle": "Menú",
   "description": "Enviamos autos, SUV y pickups desde Oakland, California, a Centroamérica. Solicita una cotización con recogida en casa, en Copart o en otras subastas.",
   "title": "Envío de autos de EE. UU. a Centroamérica | Alibaba Shipping",
   "message": "Hola, Alibaba Shipping. Quisiera cotizar el envío de mi vehículo {model} ({vehicle}).\nRecogida: {origin}\nDestino: {destination}\nPor favor, incluyan las fechas disponibles y los documentos necesarios."
 };
 
 export const messages = { en, es } satisfies Record<Locale, typeof en>;
+
 
 
 

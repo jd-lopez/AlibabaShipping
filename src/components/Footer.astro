@@ -31,7 +31,7 @@ const networks = [
   <div class="page-width">
     <div class="grid gap-9 py-[clamp(48px,6vw,94px)] min-[391px]:grid-cols-[auto_1fr] max-[621px]:gap-x-5 max-[621px]:gap-y-7 max-[621px]:text-sm min-[621px]:grid-cols-2 min-[961px]:grid-cols-[1.7fr_1fr_1.2fr_auto] min-[961px]:gap-[4vw]">
       <div class="max-[621px]:col-span-full">
-        <a class="flex text-ink items-center text-[19px] font-extrabold tracking-[-1.15px] tablet:text-2xl" href="#"><img class="mr-1.5 max-tablet:w-[34px] tablet:mr-2.5" src="/mark.svg" width="44" height="36" alt="">Alibaba <span class="ml-[5px] font-normal max-[371px]:hidden">Shipping</span></a>
+        <a class="flex text-ink items-center text-[18px] font-bold tracking-[-1.15px] tablet:text-[21px]" href="#"><img class="mr-1.5 max-tablet:w-[34px] tablet:mr-2.5" src="/mark.svg" width="44" height="36" alt="">Alibaba <span class="ml-[5px] font-normal max-[371px]:hidden">Shipping</span></a>
         <p class="mt-4.5 max-w-[32ch] leading-[1.7] max-[621px]:max-w-[42ch]">{t.footerIntro}</p>
       </div>
       <div>
@@ -40,13 +40,13 @@ const networks = [
           <li><a href="#vehicles">{t.vehicles}</a></li>
           <li><a href="#pickup">{t.pickup}</a></li>
           <li><a href="#process">{t.process}</a></li>
-          <li><button class="font-semibold text-ink" data-quote>{t.quote} <span class="ml-1 text-[#c33d10]" aria-hidden="true">↗</span></button></li>
+          <li><button class="font-semibold text-ink" data-quote>{t.quote}</button></li>
         </ul>
       </div>
       <div>
         <h3 class="mt-[5px] mb-4.5 text-base font-bold tracking-tight text-ink max-[621px]:mb-3">{t.port}</h3>
         <address class="mb-3 leading-[1.85] not-italic">1260 57th Ave<br/>{t.address}</address>
-        <a class="font-semibold text-ink" href={directionsUrl} target="_blank" rel="noopener">{t.directions} <span class="ml-1 text-[#c33d10]" aria-hidden="true">↗</span></a>
+        <a class="font-semibold text-ink" href={directionsUrl} target="_blank" rel="noopener">{t.directions}</a>
       </div>
       <div class="max-[621px]:col-span-full">
         <h3 class="mt-[5px] mb-4.5 text-base font-bold tracking-tight text-ink max-[621px]:mb-3">{t.share}</h3>
@@ -76,3 +76,4 @@ const networks = [
     link.href = link.dataset.share + page;
   });
 </script>
+

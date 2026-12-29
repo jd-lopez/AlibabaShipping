@@ -1,31 +1,32 @@
 ﻿@import "tailwindcss";
 
 @theme {
-  --color-ink: #111922;
-  --color-brand: #ff6029;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-ink: #111d26;
+  --color-brand: #ff743f;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --breakpoint-tablet: 46.3125rem;
   --breakpoint-wide: 62.5625rem;
-  --animate-enter: enter .85s ease-out;
+  --animate-enter: enter .75s ease-out;
   @keyframes enter {
-    from { opacity: 0; transform: translateY(26px); }
+    from { opacity: 0; transform: translateY(18px); }
   }
 }
 
 @utility page-width {
-  @apply mx-auto w-[88%] max-w-[1420px];
+  @apply mx-auto w-[88%] max-w-[1280px];
 }
 
 @utility cta {
-  @apply inline-flex h-[50px] items-center justify-center gap-2 rounded-[7px] bg-brand px-4 font-bold text-[#101419] text-shadow-none hover:bg-[#ff804c] motion-safe:hover:-translate-y-0.5 tablet:h-[58px] tablet:gap-7 tablet:px-[26px] [&>span]:text-2xl [&>span]:font-normal;
+  @apply inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-6 py-3 text-[15px] font-semibold text-ink hover:bg-[#ff9567] motion-safe:hover:-translate-y-0.5;
 }
 
 @utility eyebrow {
-  @apply flex items-center gap-3.5 text-[10px] font-bold tracking-[1.65px] uppercase before:h-[3px] before:w-[38px] before:bg-brand before:content-[''] tablet:text-xs tablet:tracking-[2.2px];
+  @apply text-xs font-semibold tracking-[.13em] uppercase;
 }
 
 @utility section-title {
-  @apply mt-4.5 text-[clamp(44px,4.6vw,82px)] leading-[1.02] font-bold tracking-[-.058em];
+  @apply mt-3 font-display text-[clamp(1.85rem,2.65vw,2.55rem)] leading-[1.14] font-normal tracking-[-.025em] text-balance;
 }
 
 @utility field {

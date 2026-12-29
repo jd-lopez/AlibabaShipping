@@ -32,24 +32,34 @@ const steps = [
 ---
 <Layout lang={lang}>
   <main>
-    <section class="relative isolate flex min-h-[clamp(640px,92svh,820px)] flex-col overflow-hidden bg-[#101922] text-white tablet:min-h-[clamp(690px,88svh,960px)]">
-      {photos.map(([file,alt],i)=><img data-slide data-active={i===0?"true":undefined} class="absolute inset-0 -z-2 size-full scale-[1.045] object-cover object-[63%_center] opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-[800ms,1400ms] data-active:scale-100 data-active:opacity-100 tablet:object-[55%_52%]" src={"/"+file+".jpg"} alt={alt} fetchpriority={i===0?"high":"low"}/>)}
-      <div class="absolute inset-0 -z-1 bg-[linear-gradient(#081422a8,#08142238_25%,#081422ce_72%,#081422ef)] tablet:bg-[linear-gradient(90deg,#050f1be8,#08142199_42%,transparent_80%),linear-gradient(#0814259c,transparent_35%,#0001_60%,#06111ed9)]"></div>
+    <section data-hero class="relative isolate flex min-h-[clamp(640px,92svh,820px)] flex-col overflow-hidden bg-ink text-white tablet:min-h-[clamp(670px,88svh,920px)]">
+      {photos.map(([file, alt], i) => (
+        <img data-slide data-active={i === 0 ? "true" : undefined} aria-hidden={i !== 0}
+          class="absolute inset-0 -z-2 size-full object-cover object-[63%_center] opacity-0 motion-safe:transition-opacity motion-safe:duration-1000 data-active:opacity-100 tablet:object-[55%_52%]"
+          src={"/" + file + ".jpg"} alt={alt} fetchpriority={i === 0 ? "high" : "low"} />
+      ))}
+      <div class="absolute inset-0 -z-1 bg-[linear-gradient(#081422ab,transparent_25%,#081422cb_70%,#081422ef)] tablet:bg-[linear-gradient(90deg,#050f1be8,#08142199_42%,transparent_80%),linear-gradient(#081425a8,transparent_35%,#0001_60%,#06111ecc)]"></div>
       <Head lang={lang}/>
-      <div class="page-width mt-auto pt-[158px] pb-[50px] motion-safe:animate-enter max-tablet:[text-shadow:0_2px_16px_#0007] tablet:my-auto tablet:py-[75px]">
-        <p class="eyebrow">{t.route}</p>
-        <h1 class="my-4.5 text-[10.65vw] leading-[1.02] font-bold tracking-[-.058em] tablet:mt-[26px] tablet:mb-[22px] tablet:text-[clamp(64px,6.65vw,114px)]">{t.headline}<br/>{t.region}<span class="text-brand">.</span></h1>
-        <p class="max-w-[420px] text-pretty text-[#f1f3f5] tablet:max-w-[535px] tablet:text-[clamp(18px,1.38vw,22px)]">{t.intro}</p>
-        <div class="mt-[26px] flex items-center gap-5 text-sm max-[371px]:gap-3 tablet:mt-9 tablet:gap-9 tablet:text-base">
-          <button class="cta" data-quote>{t.quote} <span>↗</span></button>
-          <a class="flex items-center gap-2 font-semibold hover:text-[#ff8352] tablet:gap-3.5" href="#process">{t.process} <span class="text-2xl font-normal">↓</span></a>
+      <div class="page-width mt-auto pt-36 pb-10 motion-safe:animate-enter tablet:my-auto tablet:py-16">
+        <p class="eyebrow text-white">{t.route}</p>
+        <h1 class="my-5 font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.08] tracking-[-.03em]">
+          {t.headline}<br/><em>{t.region}</em>
+        </h1>
+        <p class="max-w-[45ch] leading-relaxed text-pretty text-slate-100 wide:text-[17px]">{t.intro}</p>
+        <div class="mt-8 flex items-center gap-6 text-sm max-[371px]:gap-3">
+          <button class="cta" data-quote>{t.quote}</button>
+          <a class="font-medium underline decoration-white/50 underline-offset-5 hover:decoration-brand" href="#process">{t.process}</a>
         </div>
       </div>
-      <div class="page-width flex items-center justify-between py-[26px] text-xs font-semibold tablet:pt-0 tablet:pb-9 tablet:text-sm">
-        <a class="flex items-center gap-2.5 hover:text-[#ff8352]" href="#port"><svg width="21" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6937" stroke-width="2"><path d="M20 10Q20 15 12 23Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="3"/></svg>Oakland, California</a>
-        <div data-gallery class="flex items-center gap-2 text-white/75 tabular-nums max-tablet:text-[0px] tablet:gap-3 [&_button]:size-10 [&_button]:rounded-full [&_button]:border [&_button]:border-white/60 [&_button]:text-2xl [&_button]:font-normal [&_button]:text-white [&_button:hover]:bg-white [&_button:hover]:text-ink tablet:[&_button]:size-[46px]">
-          <b class="text-white" aria-live="polite">01</b><div class="h-0.5 w-[90px] bg-white/35 max-tablet:hidden"><div data-progress class="h-full w-1/3 bg-brand motion-safe:transition-transform motion-safe:duration-500 data-[progress=1]:translate-x-full data-[progress=2]:translate-x-[200%]"></div></div>03
-          <button class="ml-4.5" aria-label={t.previous}>←</button><button aria-label={t.next}>→</button>
+      <div class="page-width relative flex items-center justify-center pb-5 tablet:pb-8">
+        <a class="absolute left-0 text-sm hover:text-brand max-tablet:hidden" href="#port">Oakland, California</a>
+        <div data-gallery class="flex items-center">
+          {photos.map(([,alt], i) => (
+            <button class="group grid h-11 w-8 place-items-center rounded-full focus-visible:outline-white"
+              aria-label={alt} aria-pressed={i === 0}>
+              <span class="size-2.5 rounded-full bg-white/55 group-hover:bg-white group-aria-pressed:scale-125 group-aria-pressed:bg-brand motion-safe:transition"></span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
@@ -58,54 +68,78 @@ const steps = [
       <h2 class="section-title mb-10">{t.vehicleHeading}</h2>
       <ul class="border-b border-[#ced1cf]">
         {vehicles.map(([name, photo, focus, info], index) => (
-          <li class="group grid-cols-[36%_1fr] items-center gap-x-[30px] gap-y-1.5 border-t border-[#ced1cf] pt-[26px] pb-4.5 min-[641px]:grid min-[641px]:py-7 wide:grid-cols-[26%_1fr_auto] wide:gap-[clamp(28px,5vw,88px)]">
-            <div class="aspect-3/2 overflow-hidden max-[641px]:mb-5 min-[641px]:max-wide:row-span-2 min-[641px]:max-wide:aspect-[1.35]">
+          <li data-reveal class="group grid-cols-[36%_1fr] items-center gap-x-[30px] gap-y-1.5 border-t border-[#ced1cf] pt-[26px] pb-4.5 min-[641px]:grid min-[641px]:py-7 wide:grid-cols-[26%_1fr_auto] wide:gap-[clamp(28px,5vw,88px)]">
+            <div class="aspect-3/2 overflow-hidden rounded-tr-[22%] rounded-bl-[22%] max-[641px]:mb-5 min-[641px]:max-wide:row-span-2 min-[641px]:max-wide:aspect-[1.35]">
               <Image src={photo} alt="" width={640} widths={[360, 640, 960]}
                 sizes="(max-width: 640px) 88vw, (max-width: 1000px) 32vw, 23vw"
                 format="webp" class:list={["size-full object-cover motion-safe:transition-transform motion-safe:duration-[650ms] motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035]", focus]} />
             </div>
             <div>
-              <h3 class="mb-3 text-[clamp(30px,3vw,46px)] leading-[1.02] font-bold tracking-[-.05em] max-[641px]:mb-2" id={`vehicle-${index}`}>{name}</h3>
+              <h3 class="mb-3 text-[23px] leading-tight font-medium tracking-tight max-[641px]:mb-2" id={`vehicle-${index}`}>{name}</h3>
               <p class="max-w-[55ch] leading-[1.65] text-pretty text-[#505960]">{info}</p>
             </div>
-            <button class="inline-flex items-center justify-self-start gap-3.5 py-2.5 text-[15px] font-semibold max-[641px]:mt-1.5 motion-safe:[&:hover_span]:translate-x-[3px] motion-safe:[&:hover_span]:-translate-y-[3px]" data-quote={name} id={`quote-${index}`}
+            <button class="justify-self-start py-3 text-sm font-semibold underline decoration-brand underline-offset-5 hover:decoration-2" data-quote={name} id={`quote-${index}`}
               aria-labelledby={`quote-${index} vehicle-${index}`}>
-              {t.quote} <span class="text-[22px] font-normal text-[#db4918] motion-safe:transition-transform" aria-hidden="true">↗</span>
+              {t.quote}
             </button>
           </li>
         ))}
       </ul>
     </section>
-    <section id="pickup" class="grid bg-ink text-white tablet:grid-cols-2 [&>div]:px-[6vw] [&>div]:py-[clamp(52px,7vw,135px)] [&>img]:size-full [&>img]:min-h-0 [&>img]:object-cover max-tablet:[&>img]:h-[260px] [&_h2]:mb-6 [&_.cta]:mt-[22px]">
-      <img src="/caryard.jpg" alt={t.yardAlt} loading="lazy"/>
-      <div><p class="eyebrow">{t.pickup}</p><h2 class="section-title mb-10">{t.pickupHeading}</h2>
-        <p class="my-3 text-lg text-[#d3d9df]">{t.locations}</p>
-        <p class="my-3 text-lg text-[#d3d9df]">{t.instructions}</p>
-        <button class="cta" data-quote>{t.plan} <span>↗</span></button>
+    <section id="pickup" class="bg-[#e7ebe6]">
+      <div class="page-width grid items-center gap-9 py-16 tablet:grid-cols-2 tablet:gap-[7vw] tablet:py-22">
+        <img data-reveal class="aspect-[1.4] w-full mask-[url('/yard-mask.svg')] mask-size-[100%_100%] object-cover"
+          src="/caryard.jpg" alt={t.yardAlt} loading="lazy"/>
+        <div data-reveal class="max-w-[50ch]">
+          <p class="eyebrow">{t.pickup}</p>
+          <h2 class="section-title mb-6">{t.pickupHeading}</h2>
+          <p class="leading-relaxed text-slate-700">{t.locations}</p>
+          <p class="mt-3 leading-relaxed text-slate-700">{t.instructions}</p>
+          <button class="cta mt-7" data-quote>{t.plan}</button>
+        </div>
       </div>
     </section>
-    <section id="process" class="page-width py-[clamp(66px,7vw,120px)]">
-      <p class="eyebrow">{t.process}</p><h2 class="section-title mb-10">{t.processHeading}</h2>
-      <div class="grid gap-4 tablet:grid-cols-3 tablet:gap-6">{steps.map(([title,body],i)=><article class="border-t border-[#ccc] pt-6 pr-[5%] max-tablet:pb-5"><strong class="text-brand">0{i+1}</strong><h3 class="mt-5 mb-3.5 text-[26px] leading-[1.02] font-bold tracking-[-1px]">{title}</h3><p class="text-[#505960]">{body}</p></article>)}</div>
-    </section>
-    <section id="port" class="grid bg-ink text-white tablet:grid-cols-2 [&>div]:px-[6vw] [&>div]:py-[clamp(52px,7vw,135px)] [&>img]:size-full [&>img]:min-h-0 [&>img]:object-cover max-tablet:[&>img]:h-[260px] [&_h2]:mb-6 [&_.cta]:mt-[22px]">
-      <div><p class="eyebrow">{t.port}</p><h2 class="section-title mb-10">Oakland, CA</h2><address class="my-3 text-lg text-[#d3d9df] not-italic">1260 57th Ave<br/>{t.address}</address>
-        <a class="cta" href={directionsUrl} target="_blank" rel="noopener">{t.directions} <span>↗</span></a>
+    <section id="process" class="page-width grid items-start gap-10 py-18 tablet:grid-cols-[2fr_3fr] tablet:py-28">
+      <div class="tablet:sticky tablet:top-20">
+        <p class="eyebrow">{t.process}</p>
+        <h2 class="section-title">{t.processHeading}</h2>
       </div>
-      <img class="max-tablet:order-first" src="/port.jpg" alt={t.portAlt} loading="lazy"/>
+      <ol>
+        {steps.map(([title, body], i) => (
+          <li data-reveal class="relative flex gap-6 pb-10 last:pb-0 before:absolute before:top-11 before:bottom-0 before:left-5 before:border-l before:border-dashed before:border-slate-300 last:before:hidden">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-orange-300 text-sm tabular-nums">0{i+1}</span>
+            <div class="max-w-[50ch]">
+              <h3 class="mb-2 pt-1 text-xl font-medium tracking-tight">{title}</h3>
+              <p class="leading-relaxed text-[#505960]">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section id="port" class="relative isolate overflow-hidden bg-ink text-white">
+      <img class="absolute inset-y-0 right-0 -z-1 h-full w-full object-cover object-center mask-l-from-0% mask-l-to-90% max-tablet:opacity-45 tablet:w-2/3 tablet:mask-l-from-55% tablet:mask-l-to-100%"
+        src="/port.jpg" alt={t.portAlt} loading="lazy"/>
+      <div class="page-width py-20 tablet:py-28">
+        <div data-reveal>
+          <p class="eyebrow text-[#ff9a70]">{t.port}</p>
+          <h2 class="section-title">Oakland, CA</h2>
+          <address class="mt-5 text-slate-100 not-italic">1260 57th Ave<br/>{t.address}</address>
+          <a class="cta mt-7" href={directionsUrl} target="_blank" rel="noopener">{t.directions}</a>
+        </div>
+      </div>
     </section>
   </main>
   <Footer lang={lang} directionsUrl={directionsUrl} />
   <dialog class="m-auto w-[min(480px,94vw)] rounded-2xl px-5 py-7 text-ink backdrop:bg-[#071421bf] backdrop:backdrop-blur-[6px] tablet:p-9" aria-labelledby="quote-title">
-    <button class="absolute top-3 right-5 text-3xl" data-close aria-label={t.close}>×</button>
-    <h2 class="mb-7 text-[38px] leading-[1.02] font-bold tracking-[-.058em]" id="quote-title">{t.quote}</h2>
+    <button class="absolute top-2 right-4 py-2 text-sm underline underline-offset-4" data-close aria-label={t.close}>{t.close}</button>
+    <h2 class="mt-4 mb-6 font-display text-3xl" id="quote-title">{t.quote}</h2>
     <form>
       <label class="block text-sm font-bold">{t.type}<select class="field" name="vehicle">{vehicles.map(([name])=><option>{name}</option>)}</select></label>
       <label class="block text-sm font-bold">{t.model}<input class="field" required name="model" placeholder="2021 Toyota Corolla"/></label>
       <label class="block text-sm font-bold">{t.origin}<input class="field" required name="origin" placeholder={t.originHint}/></label>
       <label class="block text-sm font-bold">{t.destination}<input class="field" required name="destination" placeholder={t.destinationHint}/></label>
       <label class="block text-sm font-bold">{t.notes}<input class="field" name="notes" maxlength="300"/></label>
-      <button class="cta">{t.prepare} <span>→</span></button>
+      <button class="cta">{t.prepare}</button>
     </form>
     <div id="result" hidden>
       <p>{t.notice}</p>
@@ -124,15 +158,64 @@ const steps = [
   toggle.addEventListener("click",()=>showMenu(!menu.hasAttribute("data-open")));
   menu.onclick=()=>showMenu(false);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")showMenu(false)});
-  const slides=document.querySelectorAll("[data-slide]");
-  let current=0;
-  document.querySelectorAll("[data-gallery] button").forEach((button,i)=>button.addEventListener("click",()=>{
-    slides[current].removeAttribute("data-active");
-    current=(current+(i?1:-1)+slides.length)%slides.length;
-    slides[current].setAttribute("data-active","true");
-    document.querySelector("[data-gallery] b")!.textContent="0"+(current+1);
-    document.querySelector<HTMLElement>("[data-progress]")!.dataset.progress=String(current);
-  }));
+  const hero = document.querySelector("[data-hero]")!;
+  const gallery = hero.querySelector<HTMLElement>("[data-gallery]")!;
+  const slides = hero.querySelectorAll("[data-slide]");
+  const controls = gallery.querySelectorAll("button");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let hovering = false;
+  let current = 0;
+  let timer: number | undefined;
+
+  function showSlide(index: number) {
+    current = index;
+    slides.forEach((slide, i) => {
+      slide.toggleAttribute("data-active", i === index);
+      slide.setAttribute("aria-hidden", String(i !== index));
+      controls[i].setAttribute("aria-pressed", String(i === index));
+    });
+  }
+
+  function scheduleSlide() {
+    window.clearTimeout(timer);
+    if (reducedMotion.matches || document.hidden || hovering || gallery.querySelector(":focus-visible")) return;
+    timer = window.setTimeout(() => {
+      showSlide((current + 1) % slides.length);
+      scheduleSlide();
+    }, 5500);
+  }
+
+  controls.forEach((button, i) => {
+    button.addEventListener("click", () => {
+      showSlide(i);
+      scheduleSlide();
+    });
+  });
+  gallery.addEventListener("pointerenter", event => {
+    hovering = event.pointerType === "mouse";
+    scheduleSlide();
+  });
+  gallery.addEventListener("pointerleave", () => {
+    hovering = false;
+    scheduleSlide();
+  });
+  gallery.addEventListener("focusin", scheduleSlide);
+  gallery.addEventListener("focusout", () => queueMicrotask(scheduleSlide));
+  reducedMotion.addEventListener("change", scheduleSlide);
+  document.addEventListener("visibilitychange", scheduleSlide);
+  scheduleSlide();
+
+  // Animate only on first entry. Content stays visible without JavaScript.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("motion-safe:animate-enter");
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
+  }
   const dialog=document.querySelector("dialog")!;
   const form=document.querySelector("form")!;
   const result=document.querySelector<HTMLElement>("#result")!;
@@ -160,3 +243,6 @@ const steps = [
     catch{output.select();copy.textContent=copy.dataset.manual!}
   };
 </script>
+
+
+

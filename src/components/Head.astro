@@ -9,8 +9,8 @@ import { languages } from "../i18n/config.mjs";
 import { getRelativeLocaleUrl } from "astro:i18n";
 ---
 
-<header class="page-width relative z-2 flex h-[76px] items-center justify-between border-b border-white/25 tablet:h-24">
-  <a class="flex items-center text-[19px] font-extrabold tracking-[-1.15px] tablet:text-2xl" href="#">
+<header class="page-width relative z-2 flex h-[76px] items-center justify-between border-b border-white/25 tablet:h-21">
+  <a class="flex items-center text-[18px] font-bold tracking-[-1.15px] tablet:text-[21px]" href="#">
     <img class="mr-1.5 max-tablet:w-[34px] tablet:mr-2.5" src="/mark.svg" width="48" height="38" alt="" />
     Alibaba <span class="ml-[5px] font-normal max-[371px]:hidden">Shipping</span>
   </a>
@@ -31,15 +31,8 @@ import { getRelativeLocaleUrl } from "astro:i18n";
         aria-label={name}
         title={name}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 20 20"
-          stroke="currentColor"
-          fill="none"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
+        
+        <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true">
           <circle cx="10" cy="10" r="9" />
           <ellipse cx="10" cy="10" rx="4" ry="9" />
           <path d="M1 10H19" />
@@ -47,16 +40,17 @@ import { getRelativeLocaleUrl } from "astro:i18n";
         {code.toUpperCase()}
       </a>
     ))}
-  <button class="cta text-[15px] max-tablet:hidden tablet:h-[46px] tablet:gap-5 tablet:px-5 max-[1101px]:ml-5" data-quote>
-    {t.quote} <span>↗</span>
+  <button class="cta text-[15px] max-tablet:hidden tablet:h-[46px] tablet:px-5 max-[1101px]:ml-5" data-quote>
+    {t.quote}
   </button>
   <button
-    class="grid gap-1.5 py-3 pl-4.5 wide:hidden [&_i]:h-0.5 [&_i]:w-[26px] [&_i]:bg-white" id="toggle"
+    class="py-3 pl-5 text-sm font-semibold wide:hidden" id="toggle"
     aria-label={t.toggle}
     aria-controls="menu"
     aria-expanded="false"
   >
-    <i></i>
-    <i></i>
+    {t.toggle}
   </button>
 </header>
+
+
