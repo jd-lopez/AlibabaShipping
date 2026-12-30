@@ -1,62 +1,101 @@
 ﻿---
+import { whatsappUrl } from "../contact";
 import { Image } from "astro:assets";
 import sedan from "../../public/Corolla-sedan.jpg";
 import suv from "../../public/sendan-hyundai.jpg";
 import truck from "../../public/ford-pickup.jpg";
+import largeSuv from "../../public/largeSUV.jpg";
+import minivan from "../../public/minivan.jpg";
+import van from "../../public/cargoVan.jpg";
 import Footer from "./Footer.astro";
 import Head from "../components/Head.astro";
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 
 import { messages, type Locale } from "../i18n/messages";
-interface Props { lang: Locale }
+interface Props {
+  lang: Locale;
+}
 const { lang } = Astro.props;
 const t = messages[lang];
-const directionsUrl = "https://www.google.com/maps/search/?api=1&query=1260+57th+Ave+Oakland+CA+94621+USA";
+const directionsUrl =
+  "https://www.google.com/maps/search/?api=1&query=1260+57th+Ave+Oakland+CA+94621+USA";
 
 const photos = [
   ["container", t.containerAlt],
   ["port2", t.carrierAlt],
-  ["port", t.sunsetAlt]
+  ["port", t.sunsetAlt],
 ];
 const vehicles = [
   [t.sedan, sedan, "object-[center_53%]", t.sedanInfo],
   [t.suv, suv, "object-[center_65%]", t.suvInfo],
   [t.truck, truck, "object-[center_58%]", t.truckInfo],
+  [t.largeSuv, largeSuv, "object-[center_65%]", t.largeSuvInfo],
+  [t.minivan, minivan, "object-center", t.minivanInfo],
+  [t.van, van, "object-[center_80%]", t.vanInfo],
 ] as const;
 const steps = [
   [t.stepQuote, t.quoteInfo],
   [t.stepPickup, t.pickupInfo],
-  [t.stepShip, t.shipInfo]
+  [t.stepShip, t.shipInfo],
 ];
 ---
+
 <Layout lang={lang}>
   <main>
-    <section data-hero class="relative isolate flex min-h-[clamp(640px,92svh,820px)] flex-col overflow-hidden bg-ink text-white tablet:min-h-[clamp(670px,88svh,920px)]">
+    <section
+      data-hero
+      class="relative isolate flex min-h-[clamp(640px,92svh,820px)] flex-col overflow-hidden bg-ink text-white tablet:min-h-[clamp(670px,88svh,920px)]"
+    >
       {photos.map(([file, alt], i) => (
-        <img data-slide data-active={i === 0 ? "true" : undefined} aria-hidden={i !== 0}
+        <img
+          data-slide
+          data-active={i === 0 ? "true" : undefined}
+          aria-hidden={i !== 0}
           class="absolute inset-0 -z-2 size-full object-cover object-[63%_center] opacity-0 motion-safe:transition-opacity motion-safe:duration-1000 data-active:opacity-100 tablet:object-[55%_52%]"
-          src={"/" + file + ".jpg"} alt={alt} fetchpriority={i === 0 ? "high" : "low"} />
+          src={"/" + file + ".jpg"}
+          alt={alt}
+          fetchpriority={i === 0 ? "high" : "low"}
+        />
       ))}
       <div class="absolute inset-0 -z-1 bg-[linear-gradient(#081422ab,transparent_25%,#081422cb_70%,#081422ef)] tablet:bg-[linear-gradient(90deg,#050f1be8,#08142199_42%,transparent_80%),linear-gradient(#081425a8,transparent_35%,#0001_60%,#06111ecc)]"></div>
-      <Head lang={lang}/>
+      <Head lang={lang} />
       <div class="page-width mt-auto pt-36 pb-10 motion-safe:animate-enter tablet:my-auto tablet:py-16">
         <p class="eyebrow text-white">{t.route}</p>
         <h1 class="my-5 font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.08] tracking-[-.03em]">
-          {t.headline}<br/><em>{t.region}</em>
+          {t.headline}
+          <br />
+          <em>{t.region}</em>
         </h1>
-        <p class="max-w-[45ch] leading-relaxed text-pretty text-slate-100 wide:text-[17px]">{t.intro}</p>
+        <p class="max-w-[45ch] leading-relaxed text-pretty text-slate-100 wide:text-[17px]">
+          {t.intro}
+        </p>
         <div class="mt-8 flex items-center gap-6 text-sm max-[371px]:gap-3">
-          <button class="cta" data-quote>{t.quote}</button>
-          <a class="font-medium underline decoration-white/50 underline-offset-5 hover:decoration-brand" href="#process">{t.process}</a>
+          <button class="cta" data-quote>
+            {t.quote}
+          </button>
+          <a
+            class="font-medium underline decoration-white/50 underline-offset-5 hover:decoration-brand"
+            href="#process"
+          >
+            {t.process}
+          </a>
         </div>
       </div>
       <div class="page-width relative flex items-center justify-center pb-5 tablet:pb-8">
-        <a class="absolute left-0 text-sm hover:text-brand max-tablet:hidden" href="#port">Oakland, California</a>
+        <a
+          class="absolute left-0 text-sm hover:text-brand max-tablet:hidden"
+          href="#port"
+        >
+          Oakland, California
+        </a>
         <div data-gallery class="flex items-center">
-          {photos.map(([,alt], i) => (
-            <button class="group grid h-11 w-8 place-items-center rounded-full focus-visible:outline-white"
-              aria-label={alt} aria-pressed={i === 0}>
+          {photos.map(([, alt], i) => (
+            <button
+              class="group grid h-11 w-8 place-items-center rounded-full focus-visible:outline-white"
+              aria-label={alt}
+              aria-pressed={i === 0}
+            >
               <span class="size-2.5 rounded-full bg-white/55 group-hover:bg-white group-aria-pressed:scale-125 group-aria-pressed:bg-brand motion-safe:transition"></span>
             </button>
           ))}
@@ -68,18 +107,41 @@ const steps = [
       <h2 class="section-title mb-10">{t.vehicleHeading}</h2>
       <ul class="border-b border-[#ced1cf]">
         {vehicles.map(([name, photo, focus, info], index) => (
-          <li data-reveal class="group grid-cols-[36%_1fr] items-center gap-x-[30px] gap-y-1.5 border-t border-[#ced1cf] pt-[26px] pb-4.5 min-[641px]:grid min-[641px]:py-7 wide:grid-cols-[26%_1fr_auto] wide:gap-[clamp(28px,5vw,88px)]">
+          <li
+            data-reveal
+            class="group grid-cols-[36%_1fr] items-center gap-x-[30px] gap-y-1.5 border-t border-[#ced1cf] pt-[26px] pb-4.5 min-[641px]:grid min-[641px]:py-7 wide:grid-cols-[26%_1fr_auto] wide:gap-[clamp(28px,5vw,88px)]"
+          >
             <div class="aspect-3/2 overflow-hidden rounded-tr-[22%] rounded-bl-[22%] max-[641px]:mb-5 min-[641px]:max-wide:row-span-2 min-[641px]:max-wide:aspect-[1.35]">
-              <Image src={photo} alt="" width={640} widths={[360, 640, 960]}
+              <Image
+                src={photo}
+                alt=""
+                width={640}
+                widths={[360, 640, 960]}
                 sizes="(max-width: 640px) 88vw, (max-width: 1000px) 32vw, 23vw"
-                format="webp" class:list={["size-full object-cover motion-safe:transition-transform motion-safe:duration-[650ms] motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035]", focus]} />
+                format="webp"
+                class:list={[
+                  "size-full object-cover motion-safe:transition-transform motion-safe:duration-[650ms] motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035]",
+                  focus,
+                ]}
+              />
             </div>
             <div>
-              <h3 class="mb-3 text-[23px] leading-tight font-medium tracking-tight max-[641px]:mb-2" id={`vehicle-${index}`}>{name}</h3>
-              <p class="max-w-[55ch] leading-[1.65] text-pretty text-[#505960]">{info}</p>
+              <h3
+                class="mb-3 text-[23px] leading-tight font-medium tracking-tight max-[641px]:mb-2"
+                id={`vehicle-${index}`}
+              >
+                {name}
+              </h3>
+              <p class="max-w-[55ch] leading-[1.65] text-pretty text-[#505960]">
+                {info}
+              </p>
             </div>
-            <button class="justify-self-start py-3 text-sm font-semibold underline decoration-brand underline-offset-5 hover:decoration-2" data-quote={name} id={`quote-${index}`}
-              aria-labelledby={`quote-${index} vehicle-${index}`}>
+            <button
+              class="justify-self-start py-3 text-sm font-semibold underline decoration-brand underline-offset-5 hover:decoration-2"
+              data-quote={name}
+              id={`quote-${index}`}
+              aria-labelledby={`quote-${index} vehicle-${index}`}
+            >
               {t.quote}
             </button>
           </li>
@@ -88,76 +150,158 @@ const steps = [
     </section>
     <section id="pickup" class="bg-[#e7ebe6]">
       <div class="page-width grid items-center gap-9 py-16 tablet:grid-cols-2 tablet:gap-[7vw] tablet:py-22">
-        <img data-reveal class="aspect-[1.4] w-full mask-[url('/yard-mask.svg')] mask-size-[100%_100%] object-cover"
-          src="/caryard.jpg" alt={t.yardAlt} loading="lazy"/>
+        <img
+          data-reveal
+          class="aspect-[1.4] w-full mask-[url('/yard-mask.svg')] mask-size-[100%_100%] object-cover"
+          src="/caryard.jpg"
+          alt={t.yardAlt}
+          loading="lazy"
+        />
         <div data-reveal class="max-w-[50ch]">
           <p class="eyebrow">{t.pickup}</p>
           <h2 class="section-title mb-6">{t.pickupHeading}</h2>
           <p class="leading-relaxed text-slate-700">{t.locations}</p>
           <p class="mt-3 leading-relaxed text-slate-700">{t.instructions}</p>
-          <button class="cta mt-7" data-quote>{t.plan}</button>
+          <button class="cta mt-7" data-quote>
+            {t.plan}
+          </button>
         </div>
       </div>
     </section>
-    <section id="process" class="page-width grid items-start gap-10 py-18 tablet:grid-cols-[2fr_3fr] tablet:py-28">
+    <section
+      id="process"
+      class="page-width grid items-start gap-10 py-18 tablet:grid-cols-[2fr_3fr] tablet:py-28"
+    >
       <div class="tablet:sticky tablet:top-20">
         <p class="eyebrow">{t.process}</p>
         <h2 class="section-title">{t.processHeading}</h2>
       </div>
       <ol>
         {steps.map(([title, body], i) => (
-          <li data-reveal class="relative flex gap-6 pb-10 last:pb-0 before:absolute before:top-11 before:bottom-0 before:left-5 before:border-l before:border-dashed before:border-slate-300 last:before:hidden">
-            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-orange-300 text-sm tabular-nums">0{i+1}</span>
+          <li
+            data-reveal
+            class="relative flex gap-6 pb-10 last:pb-0 before:absolute before:top-11 before:bottom-0 before:left-5 before:border-l before:border-dashed before:border-slate-300 last:before:hidden"
+          >
+            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-orange-300 text-sm tabular-nums">
+              0{i + 1}
+            </span>
             <div class="max-w-[50ch]">
-              <h3 class="mb-2 pt-1 text-xl font-medium tracking-tight">{title}</h3>
+              <h3 class="mb-2 pt-1 text-xl font-medium tracking-tight">
+                {title}
+              </h3>
               <p class="leading-relaxed text-[#505960]">{body}</p>
             </div>
           </li>
         ))}
       </ol>
     </section>
-    <section id="port" class="relative isolate overflow-hidden bg-ink text-white">
-      <img class="absolute inset-y-0 right-0 -z-1 h-full w-full object-cover object-center mask-l-from-0% mask-l-to-90% max-tablet:opacity-45 tablet:w-2/3 tablet:mask-l-from-55% tablet:mask-l-to-100%"
-        src="/port.jpg" alt={t.portAlt} loading="lazy"/>
+    <section
+      id="port"
+      class="relative isolate overflow-hidden bg-ink text-white"
+    >
+      <img
+        class="absolute inset-y-0 right-0 -z-1 h-full w-full object-cover object-center mask-l-from-0% mask-l-to-90% max-tablet:opacity-45 tablet:w-2/3 tablet:mask-l-from-55% tablet:mask-l-to-100%"
+        src="/port.jpg"
+        alt={t.portAlt}
+        loading="lazy"
+      />
       <div class="page-width py-20 tablet:py-28">
         <div data-reveal>
           <p class="eyebrow text-[#ff9a70]">{t.port}</p>
           <h2 class="section-title">Oakland, CA</h2>
-          <address class="mt-5 text-slate-100 not-italic">1260 57th Ave<br/>{t.address}</address>
-          <a class="cta mt-7" href={directionsUrl} target="_blank" rel="noopener">{t.directions}</a>
+          <address class="mt-5 text-slate-100 not-italic">
+            1260 57th Ave
+            <br />
+            {t.address}
+          </address>
+          <a
+            class="cta mt-7"
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            {t.directions}
+          </a>
         </div>
       </div>
     </section>
   </main>
   <Footer lang={lang} directionsUrl={directionsUrl} />
-  <dialog class="m-auto w-[min(480px,94vw)] rounded-2xl px-5 py-7 text-ink backdrop:bg-[#071421bf] backdrop:backdrop-blur-[6px] tablet:p-9" aria-labelledby="quote-title">
-    <button class="absolute top-2 right-4 py-2 text-sm underline underline-offset-4" data-close aria-label={t.close}>{t.close}</button>
-    <h2 class="mt-4 mb-6 font-display text-3xl" id="quote-title">{t.quote}</h2>
-    <form>
-      <label class="block text-sm font-bold">{t.type}<select class="field" name="vehicle">{vehicles.map(([name])=><option>{name}</option>)}</select></label>
-      <label class="block text-sm font-bold">{t.model}<input class="field" required name="model" placeholder="2021 Toyota Corolla"/></label>
-      <label class="block text-sm font-bold">{t.origin}<input class="field" required name="origin" placeholder={t.originHint}/></label>
-      <label class="block text-sm font-bold">{t.destination}<input class="field" required name="destination" placeholder={t.destinationHint}/></label>
-      <label class="block text-sm font-bold">{t.notes}<input class="field" name="notes" maxlength="300"/></label>
-      <button class="cta">{t.prepare}</button>
+  <dialog
+    class="m-auto w-[min(480px,94vw)] rounded-2xl px-5 py-7 text-ink backdrop:bg-[#071421bf] backdrop:backdrop-blur-[6px] tablet:p-9"
+    aria-labelledby="quote-title"
+  >
+    <button
+      class="absolute top-2 right-4 py-2 text-sm underline underline-offset-4"
+      data-close
+      aria-label={t.close}
+    >
+      {t.close}
+    </button>
+    <h2 class="mt-4 mb-6 font-display text-3xl" id="quote-title">
+      {t.quote}
+    </h2>
+    <form method="dialog" data-whatsapp={whatsappUrl} data-message={t.message}>
+      <label class="block text-sm font-bold">
+        {t.type}
+        <select class="field" name="vehicle">
+          {vehicles.map(([name]) => (
+            <option>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label class="block text-sm font-bold">
+        {t.model}
+        <input
+          class="field"
+          required
+          name="model"
+          placeholder="2021 Toyota Corolla"
+        />
+      </label>
+      <label class="block text-sm font-bold">
+        {t.origin}
+        <input
+          class="field"
+          required
+          name="origin"
+          placeholder={t.originHint}
+        />
+      </label>
+      <label class="block text-sm font-bold">
+        {t.destination}
+        <input
+          class="field"
+          required
+          name="destination"
+          placeholder={t.destinationHint}
+        />
+      </label>
+      <label class="block text-sm font-bold">
+        {t.notes}
+        <input class="field" name="notes" maxlength="300" />
+      </label>
+      <button type="submit" class="cta">
+        {t.whatsapp}
+      </button>
+      <p class="mt-3 text-sm text-slate-600">{t.review}</p>
     </form>
-    <div id="result" hidden>
-      <p>{t.notice}</p>
-      <textarea class="field" data-message={t.message} aria-label={t.request} rows="6"></textarea>
-      <button class="cta" id="copy" data-copy={t.copy} data-copied={t.copied} data-manual={t.manual}>{t.copy}</button> <button class="ml-3" id="edit">{t.edit}</button>
-    </div>
   </dialog>
 </Layout>
 <script>
   const menu = document.querySelector("nav")!;
   const toggle = document.querySelector("#toggle")!;
-  function showMenu(open:boolean){
-    menu.toggleAttribute("data-open",open);
-    toggle.setAttribute("aria-expanded",String(open));
+  function showMenu(open: boolean) {
+    menu.toggleAttribute("data-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
   }
-  toggle.addEventListener("click",()=>showMenu(!menu.hasAttribute("data-open")));
-  menu.onclick=()=>showMenu(false);
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")showMenu(false)});
+  toggle.addEventListener("click", () =>
+    showMenu(!menu.hasAttribute("data-open")),
+  );
+  menu.onclick = () => showMenu(false);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") showMenu(false);
+  });
   const hero = document.querySelector("[data-hero]")!;
   const gallery = hero.querySelector<HTMLElement>("[data-gallery]")!;
   const slides = hero.querySelectorAll("[data-slide]");
@@ -178,7 +322,13 @@ const steps = [
 
   function scheduleSlide() {
     window.clearTimeout(timer);
-    if (reducedMotion.matches || document.hidden || hovering || gallery.querySelector(":focus-visible")) return;
+    if (
+      reducedMotion.matches ||
+      document.hidden ||
+      hovering ||
+      gallery.querySelector(":focus-visible")
+    )
+      return;
     timer = window.setTimeout(() => {
       showSlide((current + 1) % slides.length);
       scheduleSlide();
@@ -191,7 +341,7 @@ const steps = [
       scheduleSlide();
     });
   });
-  gallery.addEventListener("pointerenter", event => {
+  gallery.addEventListener("pointerenter", (event) => {
     hovering = event.pointerType === "mouse";
     scheduleSlide();
   });
@@ -206,43 +356,44 @@ const steps = [
   scheduleSlide();
 
   // Animate only on first entry. Content stays visible without JavaScript.
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(entries => {
+  if (
+    "IntersectionObserver" in window &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("motion-safe:animate-enter");
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
+    document
+      .querySelectorAll("[data-reveal]")
+      .forEach((element) => observer.observe(element));
   }
-  const dialog=document.querySelector("dialog")!;
-  const form=document.querySelector("form")!;
-  const result=document.querySelector<HTMLElement>("#result")!;
-  const output=document.querySelector("textarea")!;
-  const copy=document.querySelector<HTMLButtonElement>("#copy")!;
-  function edit(){form.hidden=false;result.hidden=true}
-  document.querySelectorAll<HTMLElement>("[data-quote]").forEach(btn=>btn.onclick=()=>{
-    showMenu(false);
-    edit();
-    if(btn.dataset.quote) form.querySelector("select")!.value=btn.dataset.quote;
-    dialog.showModal();
+  const dialog = document.querySelector("dialog")!;
+  const form = dialog.querySelector("form")!;
+  document.querySelectorAll<HTMLElement>("[data-quote]").forEach((button) => {
+    button.onclick = () => {
+      showMenu(false);
+      if (button.dataset.quote)
+        form.querySelector("select")!.value = button.dataset.quote;
+      dialog.showModal();
+    };
   });
-  document.querySelector<HTMLButtonElement>("[data-close]")!.onclick=()=>dialog.close();
-  document.querySelector<HTMLButtonElement>("#edit")!.onclick=edit;
-  form.onsubmit=e=>{
-    e.preventDefault();
-    const data=new FormData(form);
-    output.value=output.dataset.message!.replace(/\{(model|vehicle|origin|destination)\}/g, (_, field) => String(data.get(field)));
+  dialog.querySelector<HTMLButtonElement>("[data-close]")!.onclick = () =>
+    dialog.close();
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = form.dataset.message!.replace(
+      /\{(model|vehicle|origin|destination)\}/g,
+      (_, field) => String(data.get(field)).trim(),
+    );
     const notes = String(data.get("notes") ?? "").trim();
-    if (notes) output.value += "\n" + notes;
-    form.hidden=true;result.hidden=false;copy.textContent=copy.dataset.copy!;copy.focus();
-  };
-  copy.onclick=async()=>{
-    try{await navigator.clipboard.writeText(output.value);copy.textContent=copy.dataset.copied!}
-    catch{output.select();copy.textContent=copy.dataset.manual!}
-  };
+    const url = new URL(form.dataset.whatsapp!);
+    url.searchParams.set("text", notes ? message + "\n" + notes : message);
+    window.location.assign(url.href);
+  });
 </script>
-
-
-
