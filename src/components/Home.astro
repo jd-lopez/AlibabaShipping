@@ -1,12 +1,16 @@
 ﻿---
 import { whatsappUrl } from "../contact";
 import { Image } from "astro:assets";
-import sedan from "../../public/Corolla-sedan.jpg";
-import suv from "../../public/sendan-hyundai.jpg";
-import truck from "../../public/ford-pickup.jpg";
-import largeSuv from "../../public/largeSUV.jpg";
-import minivan from "../../public/minivan.jpg";
-import van from "../../public/cargoVan.jpg";
+import sedan from "../assets/images/Corolla-sedan.jpg";
+import suv from "../assets/images/sendan-hyundai.jpg";
+import truck from "../assets/images/ford-pickup.jpg";
+import largeSuv from "../assets/images/largeSUV.jpg";
+import minivan from "../assets/images/minivan.jpg";
+import van from "../assets/images/cargoVan.jpg";
+import container from "../assets/images/container.jpg";
+import carrier from "../assets/images/port2.jpg";
+import oaklandPort from "../assets/images/oaklandport.jpg";
+import yard from "../assets/images/caryard.jpg";
 import Footer from "./Footer.astro";
 import Head from "../components/Head.astro";
 import Layout from "../layouts/Layout.astro";
@@ -22,10 +26,10 @@ const directionsUrl =
   "https://www.google.com/maps/search/?api=1&query=1260+57th+Ave+Oakland+CA+94621+USA";
 
 const photos = [
-  ["container", t.containerAlt],
-  ["port2", t.carrierAlt],
-  ["port", t.sunsetAlt],
-];
+  [container, t.containerAlt],
+  [carrier, t.carrierAlt],
+  [oaklandPort, t.portAlt],
+] as const;
 const vehicles = [
   [t.sedan, sedan, "object-[center_53%]", t.sedanInfo],
   [t.suv, suv, "object-[center_65%]", t.suvInfo],
@@ -47,13 +51,18 @@ const steps = [
       data-hero
       class="relative isolate flex min-h-[clamp(640px,92svh,820px)] flex-col overflow-hidden bg-ink text-white tablet:min-h-[clamp(670px,88svh,920px)]"
     >
-      {photos.map(([file, alt], i) => (
-        <img
+      {photos.map(([photo, alt], i) => (
+        <Image
           data-slide
           data-active={i === 0 ? "true" : undefined}
           aria-hidden={i !== 0}
           class="absolute inset-0 -z-2 size-full object-cover object-[63%_center] opacity-0 motion-safe:transition-opacity motion-safe:duration-1000 data-active:opacity-100 tablet:object-[55%_52%]"
-          src={"/" + file + ".jpg"}
+          src={photo}
+          width={Math.min(photo.width, 1920)}
+          widths={[640, 720, 960, 1280, 1600, 1920].filter(width => width <= photo.width)}
+          sizes="100vw"
+          format="webp"
+          loading="eager"
           alt={alt}
           fetchpriority={i === 0 ? "high" : "low"}
         />
@@ -150,10 +159,14 @@ const steps = [
     </section>
     <section id="pickup" class="bg-[#e7ebe6]">
       <div class="page-width grid items-center gap-9 py-16 tablet:grid-cols-2 tablet:gap-[7vw] tablet:py-22">
-        <img
+        <Image
           data-reveal
           class="aspect-[1.4] w-full mask-[url('/yard-mask.svg')] mask-size-[100%_100%] object-cover"
-          src="/caryard.jpg"
+          src={yard}
+          width={960}
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 740px) 88vw, (max-width: 1455px) 41vw, 590px"
+          format="webp"
           alt={t.yardAlt}
           loading="lazy"
         />
@@ -199,9 +212,13 @@ const steps = [
       id="port"
       class="relative isolate overflow-hidden bg-ink text-white"
     >
-      <img
+      <Image
         class="absolute inset-y-0 right-0 -z-1 h-full w-full object-cover object-center mask-l-from-0% mask-l-to-90% max-tablet:opacity-45 tablet:w-2/3 tablet:mask-l-from-55% tablet:mask-l-to-100%"
-        src="/port.jpg"
+        src={oaklandPort}
+        width={1280}
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="(max-width: 740px) 100vw, 67vw"
+        format="webp"
         alt={t.portAlt}
         loading="lazy"
       />
@@ -397,3 +414,4 @@ const steps = [
     window.location.assign(url.href);
   });
 </script>
+

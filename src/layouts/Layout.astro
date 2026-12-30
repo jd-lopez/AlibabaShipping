@@ -1,4 +1,6 @@
 ﻿---
+import { getImage } from "astro:assets";
+import container from "../assets/images/container.jpg";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { languages, defaultLocale } from "../i18n/config.mjs";
 import { messages, type Locale } from "../i18n/messages";
@@ -9,7 +11,8 @@ const site = Astro.site;
 const absolute = (path: string) => site ? new URL(path, site).href : undefined;
 const localized = (code: string) => absolute(getRelativeLocaleUrl(code));
 const canonical = localized(lang);
-const image = absolute("/container.jpg");
+const preview = await getImage({ src: container, width: 1200, height: 630, format: "jpeg" });
+const image = absolute(preview.src);
 const service = {
   "@context": "https://schema.org",
   "@type": "Service",

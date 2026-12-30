@@ -5,7 +5,6 @@ export type Locale = keyof typeof languages;
 const en = {
   "containerAlt": "Sedan being loaded into a shipping container",
   "carrierAlt": "Vehicle carrier docked beside port cranes",
-  "sunsetAlt": "Cars lined up to board a ship at sunset",
   "sedan": "Sedan",
   "suv": "SUV",
   "truck": "Pickup truck",
@@ -45,7 +44,7 @@ const en = {
   "port": "Our port",
   "address": "Oakland, CA 94621, USA",
   "directions": "Get directions",
-  "portAlt": "An aerial view of vehicles boarding a carrier",
+  "portAlt": "Container ship and cranes at the Port of Oakland",
   "footerIntro": "Vehicle shipping from the United States to Central America via Oakland, California.",
   "explore": "Services",
   "share": "Share this page",
@@ -70,7 +69,6 @@ const en = {
 const es: typeof en = {
   "containerAlt": "Sedán entrando en un contenedor de carga",
   "carrierAlt": "Buque de transporte de vehículos junto a las grúas del puerto",
-  "sunsetAlt": "Vehículos en fila para embarcar al atardecer",
   "sedan": "Sedán",
   "suv": "SUV",
   "truck": "Pickup",
@@ -110,7 +108,7 @@ const es: typeof en = {
   "port": "Nuestro puerto",
   "address": "Oakland, CA 94621, EE. UU.",
   "directions": "Cómo llegar",
-  "portAlt": "Vista aérea de vehículos embarcando",
+  "portAlt": "Buque portacontenedores y grúas en el puerto de Oakland",
   "footerIntro": "Envíos de vehículos desde Estados Unidos a Centroamérica a través del puerto de Oakland, California.",
   "explore": "Servicios",
   "share": "Compartir esta página",
